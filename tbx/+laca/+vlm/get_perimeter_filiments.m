@@ -10,14 +10,11 @@ NPanels = size(panels,2);
 filiment_pos = laca.vlm.panel_compass(panels,ringNodes);
 ids = false(size(filiment_pos,2),NPanels);
 
-centroid = laca.vlm.panel_centroid(panels,ringNodes);
-[idx,~] = knnsearch(filiment_pos',centroid','k',size(filiment_pos,2));
 
 South = [true,false,true,false];
 South = repmat(South,1,NPanels);
 for i = 1:NPanels
-    idx_p = false(1,NPanels*4);
-    idx_p(idx(i,:)) = true;
+    idx_p = true(1,NPanels*4);   % (was knnsearch with k = all filaments -> every filament)
     for k = 1:4
         if k == 3
             continue;

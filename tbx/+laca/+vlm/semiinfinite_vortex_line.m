@@ -1,4 +1,4 @@
-function [q] = semiinfinite_vortex_line(p1,p2,p_i,gamma,eta)
+function [q] = semiinfinite_vortex_line(p1,p2,p_i,gamma,eta,rc)
 %SEMIINFINITE_VORTEX_LINE calculates the induced velocity at point p_i from a 
 %semi-infinite vortex line starting at p1 and extending to infinity in the 
 %direction (p2-p1) with strength gamma (right hand rule from p1 -> infinity)
@@ -9,12 +9,16 @@ function [q] = semiinfinite_vortex_line(p1,p2,p_i,gamma,eta)
 %   p_i   - Field point where velocity is calculated (3x1)
 %   gamma - Vortex strength (scalar)
 %   eta   - Cutoff distance to avoid singularities (optional, default 1e-6)
+%   rc    - Vortex core radius (optional, default 0): d^2 -> d^2 + rc^2
 %
 % Output:
 %   q     - Induced velocity vector at p_i (3x1)
 
 if nargin < 5
     eta = 1e-6;
+end
+if nargin < 6
+    rc = 0;
 end
 
 % Get vortex line direction vector (from p1 towards infinity)
@@ -52,7 +56,9 @@ else
     % For semi-infinite vortex from p1 to infinity:
     % K = gamma/(4*pi*|r1 × dir|²) * (r1·dir/|r1| + 1)
     % The "+1" term comes from the infinity limit
-    K = gamma / (4 * pi * r1cr_sq) * (r1_dot_dir / r1_mag + 1);
+
+
+    K = gamma / (4 * pi * (r1cr_sq + rc*rc)) * (r1_dot_dir / r1_mag + 1);
     
     % Final induced velocity
     q = [r1cr_x * K; r1cr_y * K; r1cr_z * K];
