@@ -109,6 +109,7 @@ classdef Section < handle
             cp.Vbody_func = obj.Vbody_func;
             cp.R_ = obj.R_;
             cp.Rot_ = obj.Rot_;
+            cp.ControlSurfaces_ = arrayfun(@(x)x.copy,obj.ControlSurfaces_);
         end
     end
     methods

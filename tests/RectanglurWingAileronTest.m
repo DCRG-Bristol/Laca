@@ -50,7 +50,7 @@ vlm_model_ail.generate_te_horseshoe(V_dir*10);
 vlm_model_ail.generate_AIC();
 vlm_model_ail.solve(V_func);
 vlm_model_ail.apply_result_katz(1.225);
-Wrench = vlm_model.get_forces_and_moments([-0.08*0.25,0,0]');
+Wrench2 = vlm_model.get_forces_and_moments([-0.08*0.25,0,0]');
 f = figure(5);clf;
 vlm_model.draw('param','P');
 f.CurrentAxes.ZDir = 'Reverse';
@@ -63,7 +63,7 @@ tol = 1e-2;
 assert(abs(L--10.401)<tol,'Incorrect Lift')
 
 %% deflect Ailerons and ensure moment in correct direction
-assert(Wrench(4)<0,'Incorrect Lift')
+assert(Wrench2(4)<0,'Incorrect Lift')
 
 
 function vlm_model = deflect_ailerons(vlm_model,ail_deflection)
